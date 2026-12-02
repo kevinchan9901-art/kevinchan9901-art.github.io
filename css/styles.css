@@ -159,10 +159,34 @@ html[lang="en"] .cats-label { text-transform: uppercase; }
 .cat { background: var(--paper); border-radius: 12px; padding: 20px 22px; }
 .cat h4 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
 .cat p { font-size: 14px; color: var(--muted); }
-.cmlink-block { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.cmlink-block { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
 .cmlink-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
-.cmlink-logo img { width: min(380px, 100%); height: auto; }
-.cmlink-logo p { margin-top: 16px; font-size: 13px; color: var(--muted); }
+.cmlink-aside { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.cmlink-logo img { width: min(340px, 100%); height: auto; }
+.cmlink-logo p { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.cmlink-profile { display: none; }
+.cmlink-qr { display: none; margin: 0; }
+/* Desktop / fine pointer: QR + profile. The shop short link only works in the TikTok app. */
+@media (min-width: 901px), ((pointer: fine) and (hover: hover)) {
+  .cmlink-shop { display: none; }
+  .cmlink-profile { display: inline-flex; }
+  .cmlink-aside { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 32px; }
+  .cmlink-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    padding: 16px 16px 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 1px 0 rgba(0,0,0,.02);
+    max-width: 220px;
+  }
+  .cmlink-qr img { width: 175px; height: 175px; display: block; image-rendering: pixelated; }
+  .cmlink-qr figcaption { font-size: 13px; line-height: 1.55; color: var(--muted); }
+}
 
 /* Why */
 .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
