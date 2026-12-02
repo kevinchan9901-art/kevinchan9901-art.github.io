@@ -159,33 +159,51 @@ html[lang="en"] .cats-label { text-transform: uppercase; }
 .cat { background: var(--paper); border-radius: 12px; padding: 20px 22px; }
 .cat h4 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
 .cat p { font-size: 14px; color: var(--muted); }
-.cmlink-block { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+.cmlink-block { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 64px; align-items: center; }
+.cmlink-block > .biz-head { max-width: none; }
 .cmlink-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
-.cmlink-aside { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
-.cmlink-logo img { width: min(340px, 100%); height: auto; }
-.cmlink-logo p { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.cmlink-aside { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.cmlink-logo img { width: min(280px, 100%); height: auto; }
+.cmlink-logo p { margin-top: 12px; font-size: 13px; color: var(--muted); }
 .cmlink-profile { display: none; }
 .cmlink-qr { display: none; margin: 0; }
 /* Desktop / fine pointer: QR + profile. The shop short link only works in the TikTok app. */
 @media (min-width: 901px), ((pointer: fine) and (hover: hover)) {
   .cmlink-shop { display: none; }
-  .cmlink-profile { display: inline-flex; }
-  .cmlink-aside { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 32px; }
+  .cmlink-profile {
+    display: inline-flex;
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+  }
+  .cmlink-profile:hover { background: var(--red-deep); border-color: var(--red-deep); color: #fff; }
+  .cmlink-aside {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    width: 100%;
+    text-align: center;
+  }
+  .cmlink-logo { width: 100%; }
+  .cmlink-logo img { margin: 0 auto; width: min(280px, 100%); }
+  .cmlink-logo p { text-align: center; }
   .cmlink-qr {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    margin: 0;
-    padding: 16px 16px 14px;
+    align-items: center;
+    gap: 14px;
+    margin: 0 auto;
+    padding: 22px 22px 18px;
     background: #fff;
     border: 1px solid var(--line);
-    border-radius: 14px;
-    box-shadow: 0 1px 0 rgba(0,0,0,.02);
-    max-width: 220px;
+    border-radius: 16px;
+    width: max-content;
+    max-width: 100%;
   }
-  .cmlink-qr img { width: 175px; height: 175px; display: block; image-rendering: pixelated; }
-  .cmlink-qr figcaption { font-size: 13px; line-height: 1.55; color: var(--muted); }
+  .cmlink-qr img { width: 210px; height: 210px; display: block; image-rendering: pixelated; }
+  .cmlink-qr figcaption { font-size: 13px; line-height: 1.55; color: var(--muted); text-align: center; max-width: 16em; }
 }
 
 /* Why */
