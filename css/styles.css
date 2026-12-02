@@ -612,9 +612,16 @@ html[lang="en"] .cats-label { text-transform: uppercase; }
 }
 .footer-brand p {
   margin-top: 14px;
-  max-width: 22em;
+  max-width: 36em;
   font-size: 14px;
   line-height: 1.6;
+  text-wrap: pretty;
+  word-break: keep-all;
+}
+@media (min-width: 901px) {
+  .footer-brand p [lang="zh"] {
+    white-space: nowrap;
+  }
 }
 .site-footer .brand img { height: 48px; }
 .footer-cols {
