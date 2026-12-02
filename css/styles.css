@@ -126,9 +126,38 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.25; font-weight: 7
 .info-panel > div { display: grid; grid-template-columns: 9.5em 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .info-panel dt { font-size: 13px; color: var(--muted); }
 .info-panel dd { font-size: 14.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
-.team-photo { margin-top: 80px; }
-.team-photo img { width: 100%; height: auto; border-radius: 14px; filter: saturate(.92); }
-.team-photo figcaption { margin-top: 14px; font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+/* Team gallery */
+.team-gallery {
+  margin-top: 80px;
+  position: relative;
+}
+.team-shot { margin: 0; min-width: 0; }
+.team-shot--dinner { width: calc(100% - 264px); } /* 336px card minus 72px overlap */
+.team-shot--dinner figcaption { padding-right: 80px; }
+.team-shot--office {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 336px;
+  z-index: 1;
+}
+.team-shot img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+  background: var(--paper);
+}
+.team-shot--office img {
+  box-shadow: 0 16px 40px rgba(10, 10, 10, .10);
+  outline: 5px solid #fff;
+}
+.team-shot figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
 
 /* Brand strip */
 .brands { background: var(--black); color: #fff; padding: 72px 0 64px; }
@@ -275,6 +304,15 @@ html[lang="en"] .cats-label { text-transform: uppercase; }
   .section { padding: 88px 0; }
   .biz-block { padding: 32px 24px; }
   .cmlink-block { gap: 32px; }
+  .team-gallery { margin-top: 56px; }
+  .team-shot--dinner { width: 100%; }
+  .team-shot--dinner figcaption { padding-right: 0; }
+  .team-shot--office {
+    position: static;
+    width: 100%;
+    margin-top: 28px;
+  }
+  .team-shot--office img { box-shadow: none; outline: none; }
 }
 @media (max-width: 640px) {
   .wrap, .hero-content { width: calc(100% - 40px); }
@@ -293,7 +331,6 @@ html[lang="en"] .cats-label { text-transform: uppercase; }
   .hero-facts dt { margin: 0; }
   .info-panel > div { grid-template-columns: 1fr; gap: 2px; }
   .brand-strip { gap: 22px 32px; }
-  .team-photo { margin-top: 56px; }
   .footer-links span { margin-left: 0; width: 100%; }
   .footer-entity .reg { display: block; }
   .site-footer { padding-bottom: 104px; }  /* keep copyright clear of the WhatsApp button */

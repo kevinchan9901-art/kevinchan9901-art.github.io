@@ -1,7 +1,7 @@
 # Generates index.html, privacy.html, terms.html for hipigomall.com
 import re, json
 from pathlib import Path
-V = "20261203c"
+V = "20261203d"
 SITE = "https://hipigomall.com"
 TT_SHOP = "https://vt.tiktok.com/ZSsXry2QW/"
 TT_PROFILE = "https://www.tiktok.com/@malaysia.sim.card"
@@ -181,7 +181,7 @@ ORG = {
 }
 JSONLD = '  <script type="application/ld+json">\n' + json.dumps(ORG, ensure_ascii=False, indent=2) + '\n  </script>\n'
 
-BRANDS = ["HUAWEI","ANKER","HELLO WATCH","YISHENG","MAGPIE","GOOJODOQ","GOOG LUCK"]
+BRANDS = ["HUAWEI","ANKER","HELLO WATCH","YISHENG","MAGPIE","GOOJODOQ","GOOD LUCK"]
 brand_items = "\n".join(f'            <li class="wordmark {"u-red" if i%2==0 else "u-cyan"}">{b}</li>' for i,b in enumerate(BRANDS))
 
 index = head("HIPI GOMALL｜马来西亚 TikTok 直播电商与 CMLink 通信服务",
@@ -226,13 +226,22 @@ index = head("HIPI GOMALL｜马来西亚 TikTok 直播电商与 CMLink 通信服
         </dl>
       </div>
       <div class="wrap">
-        <figure class="team-photo" hidden>
-          <picture>
-            <source srcset="assets/team.webp?v={V}" type="image/webp">
-            <img src="assets/team.jpg?v={V}" alt="HIPI GOMALL 团队 / The HIPI GOMALL team" decoding="async" onload="this.closest('figure').hidden=false">
-          </picture>
-          <figcaption>{L("HIPI GOMALL 团队","The HIPI GOMALL team")}</figcaption>
-        </figure>
+        <div class="team-gallery">
+          <figure class="team-shot team-shot--dinner" hidden>
+            <picture>
+              <source srcset="assets/team.webp?v={V}" type="image/webp">
+              <img src="assets/team.jpg?v={V}" width="1248" height="648" alt="HIPI GOMALL 团队聚餐 / HIPI GOMALL team dinner" decoding="async" onload="this.closest('figure').hidden=false">
+            </picture>
+            <figcaption>{L("团队聚餐","Team dinner")}</figcaption>
+          </figure>
+          <figure class="team-shot team-shot--office" hidden>
+            <picture>
+              <source srcset="assets/team2.webp?v={V}" type="image/webp">
+              <img src="assets/team2.jpg?v={V}" width="625" height="593" alt="HIPI GOMALL 团队 / The HIPI GOMALL team" decoding="async" onload="this.closest('figure').hidden=false">
+            </picture>
+            <figcaption>{L("我们的团队","Our team")}</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
