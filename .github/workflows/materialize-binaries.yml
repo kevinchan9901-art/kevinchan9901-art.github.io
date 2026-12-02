@@ -1,0 +1,35 @@
+name: Materialize binary assets
+
+# Binary files are committed as base64 text under _b64/ (mirroring the repo path,
+# e.g. _b64/assets/og-image.png.b64 -> assets/og-image.png). This job decodes them,
+# removes the .b64 sources and commits the real files.
+on:
+  push:
+    branches: [main]
+    paths: ["_b64/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode _b64 files
+        run: |
+          shopt -s globstar nullglob
+          for f in _b64/**/*.b64; do
+            out="${f#_b64/}"; out="${out%.b64}"
+            mkdir -p "$(dirname "$out")"
+            base64 -d "$f" > "$out"
+            git rm -q "$f"
+            git add "$out"
+            echo "decoded $out ($(stat -c %s "$out") bytes)"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Materialize binary assets"
+          git push
