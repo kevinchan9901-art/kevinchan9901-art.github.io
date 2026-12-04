@@ -131,46 +131,68 @@ h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.25; font-weight: 7
 .team-gallery {
   margin-top: 80px;
   display: grid;
-  grid-template-columns: 3fr 2fr;
-  grid-template-rows: 1fr 1fr auto auto;
-  grid-template-areas:
-    "train studio"
-    "train group"
-    "cap-t cap-s"
-    ".     cap-g";
-  gap: 10px 12px;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 12px;
   align-items: stretch;
 }
-.team-shot { display: contents; }
+.team-shot--training {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  height: auto;
+  align-self: start;
+}
+.team-gallery-side {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  align-self: stretch;
+}
+.team-shot {
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
 .team-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   border-radius: 12px;
   background: #111;
-  min-width: 0;
-  min-height: 0;
 }
-.team-frame picture, .team-frame img {
+.team-frame picture,
+.team-frame img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
 }
-.team-shot--training .team-frame { grid-area: train; aspect-ratio: 4 / 3; }
-.team-shot--studio .team-frame { grid-area: studio; }
-.team-shot--group .team-frame { grid-area: group; }
 .team-shot--training img { object-position: 58% 50%; }
 .team-shot--studio img { object-position: 50% 38%; }
 .team-shot--group img { object-position: 50% 42%; }
 .team-shot figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
   margin: 0;
+  padding: 36px 16px 12px;
   font-size: 13px;
-  color: var(--muted);
-  letter-spacing: .04em;
-  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: .06em;
+  line-height: 1.3;
+  color: #fff;
+  background: linear-gradient(to top, rgba(10,10,10,.58) 0%, rgba(10,10,10,.22) 55%, transparent 100%);
+  pointer-events: none;
 }
-.team-shot--training figcaption { grid-area: cap-t; }
-.team-shot--studio figcaption { grid-area: cap-s; }
-.team-shot--group figcaption { grid-area: cap-g; }
 
 /* Case studies: compact proof band */
 .section-dark { background: var(--black); color: rgba(255,255,255,.72); }
@@ -336,22 +358,13 @@ html[lang="en"] .cats-label { text-transform: uppercase; }
   .team-gallery { margin-top: 56px; }
 }
 @media (max-width: 700px) {
-  .team-gallery {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    grid-template-areas:
-      "train"
-      "cap-t"
-      "studio"
-      "cap-s"
-      "group"
-      "cap-g";
-    gap: 8px;
-  }
+  .team-gallery { grid-template-columns: 1fr; gap: 12px; }
+  .team-shot--training { aspect-ratio: auto; height: auto; align-self: stretch; }
+  .team-gallery-side { grid-template-rows: auto auto; gap: 12px; height: auto; }
+  .team-shot { height: auto; }
   .team-shot--training .team-frame,
   .team-shot--studio .team-frame,
   .team-shot--group .team-frame { aspect-ratio: 3 / 2; }
-  .team-shot figcaption { margin-bottom: 14px; }
 }
 @media (max-width: 640px) {
   .wrap, .hero-content { width: calc(100% - 40px); }
