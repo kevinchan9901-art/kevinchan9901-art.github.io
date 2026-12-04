@@ -1,4 +1,38 @@
 (() => {
+  // Legacy homepage ?lang=en → /en/ (hash preserved). Harmless on other paths.
+  try {
+    const u = new URL(location.href);
+    if (u.searchParams.get("lang") === "en") {
+      const p = u.pathname;
+      if (p === "/" || p === "/index.html" || p === "") {
+        location.replace("/en/" + u.hash);
+        return;
+      }
+    }
+  } catch (e) {}
+
+  // Remember last homepage language so privacy/terms can follow it.
+  try {
+    if (location.pathname === "/en/" || location.pathname === "/en") {
+      localStorage.setItem("hipi-lang", "en");
+    } else if (location.pathname === "/" || location.pathname === "/index.html") {
+      localStorage.setItem("hipi-lang", "zh");
+    }
+  } catch (e) {}
+
+  // Keep the current section hash on the 中文 | EN links.
+  const applyLangHash = () => {
+    document.querySelectorAll(".lang-switch a[href]").forEach((a) => {
+      try {
+        const u = new URL(a.getAttribute("href"), location.origin);
+        a.href = u.pathname + u.search + (location.hash || "");
+      } catch (e) {}
+    });
+  };
+  applyLangHash();
+  window.addEventListener("hashchange", applyLangHash);
+
+  // Privacy/terms still use bilingual markup and [data-set-lang] buttons.
   const STORAGE_KEY = "hipi-lang";
   const SITE = "https://hipigomall.com";
   const meta = {
@@ -18,8 +52,8 @@
     setAttr('meta[name="description"]', "content", meta[l].desc);
     setAttr('meta[property="og:title"]', "content", meta[l].title);
     setAttr('meta[property="og:description"]', "content", meta[l].desc);
-    const base = SITE + location.pathname;
-    const url = l === "en" ? base + "?lang=en" : base;
+    const path = location.pathname;
+    const url = l === "en" ? SITE + path + "?lang=en" : SITE + path;
     setAttr('link[rel="canonical"]', "href", url);
     setAttr('meta[property="og:url"]', "content", url);
     document.querySelectorAll("[data-set-lang]").forEach((btn) => {
@@ -36,17 +70,30 @@
       } catch (e) {}
     }
   }
-  applyLang(current(), false);
-  document.querySelectorAll("[data-set-lang]").forEach((btn) =>
-    btn.addEventListener("click", () => applyLang(btn.getAttribute("data-set-lang"), true)));
 
-  // Keep ?lang=en on internal page links
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest && e.target.closest('a[href^="/"]');
-    if (!a || current() !== "en") return;
-    const u = new URL(a.href);
-    if (u.origin === location.origin && !u.searchParams.has("lang")) { u.searchParams.set("lang", "en"); a.href = u.pathname + u.search + u.hash; }
-  });
+  if (document.querySelector("[data-set-lang]")) {
+    applyLang(current(), false);
+    document.querySelectorAll("[data-set-lang]").forEach((btn) =>
+      btn.addEventListener("click", () => applyLang(btn.getAttribute("data-set-lang"), true)));
+
+    // From an English legal page, send home links to /en/ (not /?lang=en).
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="/"]');
+      if (!a || current() !== "en") return;
+      try {
+        const u = new URL(a.href, location.origin);
+        if (u.origin !== location.origin) return;
+        if (u.pathname === "/" || u.pathname === "/index.html") {
+          a.href = "/en/" + u.hash;
+          return;
+        }
+        if (!u.searchParams.has("lang")) {
+          u.searchParams.set("lang", "en");
+          a.href = u.pathname + u.search + u.hash;
+        }
+      } catch (err) {}
+    });
+  }
 
   const header = document.querySelector(".site-header");
   const menuBtn = document.querySelector(".menu-toggle");

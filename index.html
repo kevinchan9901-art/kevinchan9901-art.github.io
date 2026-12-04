@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://hipigomall.com/">
   <link rel="alternate" hreflang="zh-Hans" href="https://hipigomall.com/">
-  <link rel="alternate" hreflang="en" href="https://hipigomall.com/?lang=en">
+  <link rel="alternate" hreflang="en" href="https://hipigomall.com/en/">
   <link rel="alternate" hreflang="x-default" href="https://hipigomall.com/">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -21,23 +21,21 @@
   <meta property="og:image" content="https://hipigomall.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="HIPI GOMALL — TikTok live commerce and CMLink connectivity, Kuala Lumpur">
+  <meta property="og:image:alt" content="HIPI GOMALL — 马来西亚 TikTok 直播电商与 CMLink 通信服务">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_MY">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=20261205b">
+  <link rel="stylesheet" href="/css/styles.css?v=20261205c">
   <script>
     (function () {
-      var lang = "zh";
       try {
-        var q = new URLSearchParams(location.search).get("lang");
-        if (q === "en" || q === "zh") lang = q;
-        else if (localStorage.getItem("hipi-lang") === "en") lang = "en";
+        if (new URLSearchParams(location.search).get("lang") === "en") {
+          location.replace("/en/" + location.hash);
+        }
       } catch (e) {}
-      document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
     })();
   </script>
   <script type="application/ld+json">
@@ -71,6 +69,7 @@
     "addressRegion": "Wilayah Persekutuan Kuala Lumpur",
     "addressCountry": "MY"
   },
+  "inLanguage": "zh-Hans",
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "customer service",
@@ -85,23 +84,23 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main"><span lang="zh">跳到主要内容</span><span lang="en">Skip to main content</span></a>
+  <a class="skip-link" href="#main"><span lang="zh">跳到主要内容</span></a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="lockup" href="/" aria-label="HIPI GOMALL"><img class="lockup-mark" src="assets/hg-mark.svg" width="46" height="34" alt=""><span class="lockup-word">HIPI GOMALL</span></a>
+      <a class="lockup" href="/" aria-label="HIPI GOMALL"><img class="lockup-mark" src="/assets/hg-mark.svg" width="46" height="34" alt=""><span class="lockup-word">HIPI GOMALL</span></a>
       <nav id="site-nav" class="site-nav" aria-label="Primary">
-        <a href="#about"><span lang="zh">公司</span><span lang="en">Company</span></a>
-        <a href="#business"><span lang="zh">业务</span><span lang="en">Services</span></a>
-        <a href="#cases"><span lang="zh">案例</span><span lang="en">Cases</span></a>
-        <a href="#why"><span lang="zh">合作方式</span><span lang="en">Why us</span></a>
-        <a href="#contact"><span lang="zh">联系</span><span lang="en">Contact</span></a>
+        <a href="#about"><span lang="zh">公司</span></a>
+        <a href="#business"><span lang="zh">业务</span></a>
+        <a href="#cases"><span lang="zh">案例</span></a>
+        <a href="#why"><span lang="zh">合作方式</span></a>
+        <a href="#contact"><span lang="zh">联系</span></a>
       </nav>
       <div class="header-tools">
-        <div class="lang-switch" role="group" aria-label="Language / 语言">
-          <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
-          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+                <div class="lang-switch" role="group" aria-label="语言">
+          <a href="/" class="is-active" aria-current="page">中文</a>
+          <a href="/en/">EN</a>
         </div>
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-label-open="打开菜单 / Open menu" data-label-close="关闭菜单 / Close menu" aria-label="打开菜单 / Open menu"><span></span></button>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" data-label-open="打开菜单" data-label-close="关闭菜单" aria-label="打开菜单"><span></span></button>
       </div>
     </div>
   </header>
@@ -109,40 +108,40 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="hero-content">
-        <p class="hero-eyebrow"><span lang="zh"><span class="nw">TikTok Shop</span> 官方<span class="nw">合作机构</span> · MCN / TSP / TAP</span><span lang="en">Official TikTok Shop partner · MCN / TSP / TAP</span></p>
+        <p class="hero-eyebrow"><span lang="zh"><span class="nw">TikTok Shop</span> 官方<span class="nw">合作机构</span> · MCN / TSP / TAP</span></p>
         <h1 class="hero-title">
           <span lang="zh">扎根马来西亚，<br>专注 TikTok 直播电商<br class="br-m">与通信服务</span>
-          <span lang="en">Rooted in Malaysia. Built for TikTok live commerce and connectivity.</span>
+
         </h1>
-        <p class="hero-lead"><span lang="zh">我们为<span class="nw">品牌与商家</span>提供 TikTok <span class="nw">直播电商</span>服务，同时是<span class="nw">中国移动 CMLink</span> <span class="nw">马来西亚</span><span class="nw">电话卡</span>的<span class="nw">授权代理</span>。</span><span lang="en">We run TikTok live commerce for brands and merchants, and we are an authorized agent for China Mobile CMLink SIM cards in Malaysia.</span></p>
+        <p class="hero-lead"><span lang="zh">我们为<span class="nw">品牌与商家</span>提供 TikTok <span class="nw">直播电商</span>服务，同时是<span class="nw">中国移动 CMLink</span> <span class="nw">马来西亚</span><span class="nw">电话卡</span>的<span class="nw">授权代理</span>。</span></p>
         <div class="hero-actions">
-          <a class="btn btn-red" href="#contact"><span lang="zh">品牌合作洽谈</span><span lang="en">Partner with us</span></a>
-          <a class="btn btn-ghost" href="#cmlink"><span lang="zh">选购 CMLink <span class="nw">电话卡</span></span><span lang="en">Buy a CMLink SIM</span></a>
+          <a class="btn btn-red" href="#contact"><span lang="zh">品牌合作洽谈</span></a>
+          <a class="btn btn-ghost" href="#cmlink"><span lang="zh">选购 CMLink <span class="nw">电话卡</span></span></a>
         </div>
       </div>
       <dl class="hero-facts wrap">
-        <div><dt><span lang="zh"><span class="nw">注册成立</span></span><span lang="en">Incorporated</span></dt><dd><span lang="zh">2023 年 · <span class="nw">马来西亚</span></span><span lang="en">2023 · Malaysia</span></dd></div>
-        <div><dt><span lang="zh">公司注册号</span><span lang="en">Company No.</span></dt><dd>202301025435 (1519358-V)</dd></div>
-        <div><dt><span lang="zh">办公地址</span><span lang="en">Office</span></dt><dd>Jalan Pudu, Kuala Lumpur</dd></div>
+        <div><dt><span lang="zh"><span class="nw">注册成立</span></span></dt><dd><span lang="zh">2023 年 · <span class="nw">马来西亚</span></span></dd></div>
+        <div><dt><span lang="zh">公司注册号</span></dt><dd>202301025435 (1519358-V)</dd></div>
+        <div><dt><span lang="zh">办公地址</span></dt><dd>Jalan Pudu, Kuala Lumpur</dd></div>
       </dl>
     </section>
 
     <section class="section" id="about">
       <div class="wrap about-grid">
         <div class="about-text">
-          <p class="eyebrow"><span lang="zh">公司</span><span lang="en">Company</span></p>
-          <h2><span lang="zh">一家在<span class="nw">吉隆坡</span>注册、在<span class="nw">吉隆坡</span>办公的公司</span><span lang="en">Registered and based in Kuala Lumpur</span></h2>
+          <p class="eyebrow"><span lang="zh">公司</span></p>
+          <h2><span lang="zh">一家在<span class="nw">吉隆坡</span>注册、在<span class="nw">吉隆坡</span>办公的公司</span></h2>
           <p lang="zh">HIPI GOMALL SDN. BHD. 于 <span class="nw">2023 年 7 月</span>在<span class="nw">马来西亚</span><span class="nw">注册成立</span>，由<span class="nw">董事陈楷</span>（Chan Kevin）创办，办公室位于<span class="nw">吉隆坡</span> Jalan <span class="nw">Pudu。</span></p>
-          <p lang="en">HIPI GOMALL SDN. BHD. was incorporated in Malaysia in July 2023 by its director, Chan Kevin. Our office is on Jalan Pudu, Kuala Lumpur.</p>
+
           <p lang="zh">我们有两条业务线：一是 TikTok <span class="nw">直播电商</span>，以自有<span class="nw">直播间</span>和<span class="nw">主播团队</span>为<span class="nw">品牌和商家</span>提供<span class="nw">达人管理</span>、<span class="nw">店铺运营</span>与<span class="nw">联盟带货</span>；二是<span class="nw">中国移动 CMLink</span> <span class="nw">马来西亚</span><span class="nw">电话卡</span>的<span class="nw"><span class="nw">授权代理</span>与销售。</span></p>
-          <p lang="en">We work in two areas. In TikTok live commerce, our own live rooms and host team handle creator management, shop operations and affiliate sales for brands and merchants. We are also an authorized agent selling China Mobile CMLink SIM cards in Malaysia.</p>
+
         </div>
         <dl class="info-panel">
-          <div><dt><span lang="zh">公司名称</span><span lang="en">Company name</span></dt><dd>HIPI GOMALL SDN. BHD.</dd></div>
-          <div><dt><span lang="zh">公司注册号（SSM）</span><span lang="en">Registration No. (SSM)</span></dt><dd>202301025435 (1519358-V)</dd></div>
-          <div><dt><span lang="zh"><span class="nw">注册成立</span>日期</span><span lang="en">Date of incorporation</span></dt><dd><span lang="zh"><span class="nw">2023 年 7 月 5 日</span></span><span lang="en">5 July 2023</span></dd></div>
-          <div><dt><span lang="zh">董事</span><span lang="en">Director</span></dt><dd><span lang="zh">陈楷（Chan Kevin）</span><span lang="en">Chan Kevin</span></dd></div>
-          <div><dt><span lang="zh">办公地址</span><span lang="en">Office address</span></dt><dd>No.426-A, Jalan Pudu,<br>55100 Kuala Lumpur, Malaysia</dd></div>
+          <div><dt><span lang="zh">公司名称</span></dt><dd>HIPI GOMALL SDN. BHD.</dd></div>
+          <div><dt><span lang="zh">公司注册号（SSM）</span></dt><dd>202301025435 (1519358-V)</dd></div>
+          <div><dt><span lang="zh"><span class="nw">注册成立</span>日期</span></dt><dd><span lang="zh"><span class="nw">2023 年 7 月 5 日</span></span></dd></div>
+          <div><dt><span lang="zh">董事</span></dt><dd><span lang="zh">陈楷（Chan Kevin）</span></dd></div>
+          <div><dt><span lang="zh">办公地址</span></dt><dd>No.426-A, Jalan Pudu,<br>55100 Kuala Lumpur, Malaysia</dd></div>
         </dl>
       </div>
       <div class="wrap">
@@ -150,29 +149,29 @@
           <figure class="team-shot team-shot--training">
             <div class="team-frame">
               <picture>
-                <source srcset="assets/about-team-training.webp?v=20261205b" type="image/webp">
-                <img src="assets/about-team-training.jpg?v=20261205b" width="825" height="619" alt="HIPI GOMALL 团队在办公室会议室开会与培训 / The HIPI GOMALL team in a training session at the Kuala Lumpur office" decoding="async">
+                <source srcset="/assets/about-team-training.webp?v=20261205c" type="image/webp">
+                <img src="/assets/about-team-training.jpg?v=20261205c" width="825" height="619" alt="HIPI GOMALL 团队在办公室会议室开会与培训" decoding="async">
               </picture>
-              <figcaption><span lang="zh">团队培训</span><span lang="en">Team training</span></figcaption>
+              <figcaption><span lang="zh">团队培训</span></figcaption>
             </div>
           </figure>
           <div class="team-gallery-side">
             <figure class="team-shot team-shot--studio">
               <div class="team-frame">
                 <picture>
-                  <source srcset="assets/about-team-studio.webp?v=20261205b" type="image/webp">
-                  <img src="assets/about-team-studio.jpg?v=20261205b" width="625" height="352" alt="HIPI GOMALL 团队在绿幕直播间 / The HIPI GOMALL team in the green-screen live room" decoding="async">
+                  <source srcset="/assets/about-team-studio.webp?v=20261205c" type="image/webp">
+                  <img src="/assets/about-team-studio.jpg?v=20261205c" width="625" height="352" alt="HIPI GOMALL 团队在绿幕直播间" decoding="async">
                 </picture>
-                <figcaption><span lang="zh">直播间</span><span lang="en">Live room</span></figcaption>
+                <figcaption><span lang="zh">直播间</span></figcaption>
               </div>
             </figure>
             <figure class="team-shot team-shot--group">
               <div class="team-frame">
                 <picture>
-                  <source srcset="assets/about-team-group.webp?v=20261205b" type="image/webp">
-                  <img src="assets/about-team-group.jpg?v=20261205b" width="1024" height="576" alt="HIPI GOMALL 团队合影 / The HIPI GOMALL team together" decoding="async">
+                  <source srcset="/assets/about-team-group.webp?v=20261205c" type="image/webp">
+                  <img src="/assets/about-team-group.jpg?v=20261205c" width="1024" height="576" alt="HIPI GOMALL 团队合影" decoding="async">
                 </picture>
-                <figcaption><span lang="zh">我们的团队</span><span lang="en">Our team</span></figcaption>
+                <figcaption><span lang="zh">我们的团队</span></figcaption>
               </div>
             </figure>
           </div>
@@ -183,7 +182,7 @@
 
     <section class="brands" aria-labelledby="brands-title">
       <div class="wrap">
-        <h2 id="brands-title" class="brands-title"><span lang="zh">部分合作品牌</span><span lang="en">Selected brand partners</span></h2>
+        <h2 id="brands-title" class="brands-title"><span lang="zh">部分合作品牌</span></h2>
         <ul class="brand-strip">
             <li class="wordmark u-red">HUAWEI</li>
             <li class="wordmark u-cyan">ANKER</li>
@@ -193,67 +192,67 @@
             <li class="wordmark u-cyan">GOOJODOQ</li>
             <li class="wordmark u-red">GOOD LUCK</li>
         </ul>
-        <p class="brands-note"><span lang="zh">品牌名称及商标归各自权<span class="nw">利人所有。</span></span><span lang="en">Brand names and trademarks belong to their respective owners.</span></p>
+        <p class="brands-note"><span lang="zh">品牌名称及商标归各自权<span class="nw">利人所有。</span></span></p>
       </div>
     </section>
 
     <section class="section section-paper" id="business">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow"><span lang="zh">业务</span><span lang="en">Services</span></p>
-          <h2><span lang="zh"><span class="nw">直播电商</span>与<span class="nw">通信服务</span>，两条业务线</span><span lang="en">Two lines of business</span></h2>
+          <p class="eyebrow"><span lang="zh">业务</span></p>
+          <h2><span lang="zh"><span class="nw">直播电商</span>与<span class="nw">通信服务</span>，两条业务线</span></h2>
         </div>
 
         <article class="biz-block" id="ecommerce">
           <div class="biz-head">
             <p class="biz-index">01</p>
-            <h3><span lang="zh">TikTok <span class="nw">直播电商</span></span><span lang="en">TikTok live commerce</span></h3>
-            <p class="biz-copy"><span lang="zh">从达人与主播、<span class="nw">店铺运营</span>到<span class="nw">联盟带货</span>，由同一个团队在自有<span class="nw"><span class="nw">直播间</span>里完成。</span></span><span lang="en">Creators and hosts, shop operations and affiliate sales, handled by one team in our own live rooms.</span></p>
+            <h3><span lang="zh">TikTok <span class="nw">直播电商</span></span></h3>
+            <p class="biz-copy"><span lang="zh">从达人与主播、<span class="nw">店铺运营</span>到<span class="nw">联盟带货</span>，由同一个团队在自有<span class="nw"><span class="nw">直播间</span>里完成。</span></span></p>
           </div>
           <div class="partner-grid">
             <article class="partner-card">
               <p class="abbr">MCN</p>
-              <strong><span lang="zh">达人与主播管理</span><span lang="en">Creator and host management</span></strong>
-              <p><span lang="zh">孵化和管理达人与主播，覆盖直播与可购物短视频，持续产出内<span class="nw">容并带货。</span></span><span lang="en">We develop and manage creators and hosts across livestreams and shoppable video, so they publish consistently and sell through content.</span></p>
+              <strong><span lang="zh">达人与主播管理</span></strong>
+              <p><span lang="zh">孵化和管理达人与主播，覆盖直播与可购物短视频，持续产出内<span class="nw">容并带货。</span></span></p>
             </article>
             <article class="partner-card">
               <p class="abbr">TSP</p>
-              <strong><span lang="zh"><span class="nw">店铺</span>代运营</span><span lang="en">Shop operations</span></strong>
-              <p><span lang="zh">为<span class="nw">品牌和商家</span>提供开店、内容制作、直播运营与<span class="nw">广告投放。</span></span><span lang="en">Store setup, content production, live operations and advertising for brands and merchants.</span></p>
+              <strong><span lang="zh"><span class="nw">店铺</span>代运营</span></strong>
+              <p><span lang="zh">为<span class="nw">品牌和商家</span>提供开店、内容制作、直播运营与<span class="nw">广告投放。</span></span></p>
             </article>
             <article class="partner-card">
               <p class="abbr">TAP</p>
-              <strong><span lang="zh"><span class="nw">联盟带货</span></span><span lang="en">Affiliate partnerships</span></strong>
-              <p><span lang="zh">连接品牌与达人，让商品通过创作者的内容触达<span class="nw">更多买家。</span></span><span lang="en">We match brands with creators so products reach more buyers through creator content.</span></p>
+              <strong><span lang="zh"><span class="nw">联盟带货</span></span></strong>
+              <p><span lang="zh">连接品牌与达人，让商品通过创作者的内容触达<span class="nw">更多买家。</span></span></p>
             </article>
           </div>
-          <p class="cats-label"><span lang="zh">自有<span class="nw">直播间</span>在售品类</span><span lang="en">Categories in our live rooms</span></p>
+          <p class="cats-label"><span lang="zh">自有<span class="nw">直播间</span>在售品类</span></p>
           <div class="cats">
-            <div class="cat"><h4><span lang="zh">数码配件</span><span lang="en">Digital accessories</span></h4><p><span lang="zh">智能穿戴与<span class="nw">数码周边。</span></span><span lang="en">Wearables and everyday tech accessories.</span></p></div>
-            <div class="cat"><h4><span lang="zh">食品</span><span lang="en">Food</span></h4><p><span lang="zh">面向<span class="nw">马来西亚</span>市场的食品<span class="nw">与调味品。</span></span><span lang="en">Food and condiments for the Malaysian market.</span></p></div>
-            <div class="cat"><h4><span lang="zh"><span class="nw">家居日用百货与家用电器</span></span><span lang="en">Home Essentials &amp; Appliances</span></h4><p><span lang="zh">家居、<span class="nw">日用百货</span>与<span class="nw">家用电器</span>。</span><span lang="en">Home goods, daily essentials and household appliances.</span></p></div>
+            <div class="cat"><h4><span lang="zh">数码配件</span></h4><p><span lang="zh">智能穿戴与<span class="nw">数码周边。</span></span></p></div>
+            <div class="cat"><h4><span lang="zh">食品</span></h4><p><span lang="zh">面向<span class="nw">马来西亚</span>市场的食品<span class="nw">与调味品。</span></span></p></div>
+            <div class="cat"><h4><span lang="zh"><span class="nw">家居日用百货与家用电器</span></span></h4><p><span lang="zh">家居、<span class="nw">日用百货</span>与<span class="nw">家用电器</span>。</span></p></div>
           </div>
         </article>
 
         <article class="biz-block cmlink-block" id="cmlink">
           <div class="biz-head">
             <p class="biz-index">02</p>
-            <h3><span lang="zh"><span class="nw">中国移动 CMLink</span> <span class="nw">电话卡</span></span><span lang="en">China Mobile CMLink SIM cards</span></h3>
-            <p class="biz-copy"><span lang="zh">我们是<span class="nw">中国移动 CMLink</span> <span class="nw">马来西亚</span><span class="nw">电话卡</span>的<span class="nw">授权代理</span>，可在我们的 <span class="nw">TikTok Shop</span> <span class="nw">店铺</span><span class="nw">直接选购。</span></span><span lang="en">We are an authorized agent for China Mobile CMLink SIM cards in Malaysia. You can buy them directly from our TikTok Shop store.</span></p>
+            <h3><span lang="zh"><span class="nw">中国移动 CMLink</span> <span class="nw">电话卡</span></span></h3>
+            <p class="biz-copy"><span lang="zh">我们是<span class="nw">中国移动 CMLink</span> <span class="nw">马来西亚</span><span class="nw">电话卡</span>的<span class="nw">授权代理</span>，可在我们的 <span class="nw">TikTok Shop</span> <span class="nw">店铺</span><span class="nw">直接选购。</span></span></p>
             <div class="cmlink-actions">
-              <a class="btn btn-red cmlink-shop" href="https://vt.tiktok.com/ZSsXry2QW/" target="_blank" rel="noopener noreferrer"><span lang="zh">前往 <span class="nw">TikTok Shop</span> <span class="nw">店铺</span></span><span lang="en">Shop on TikTok Shop</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-              <a class="btn btn-line cmlink-profile" href="https://www.tiktok.com/@malaysia.sim.card" target="_blank" rel="noopener noreferrer"><span lang="zh">TikTok 账号 <span class="nw">@malaysia.sim.card</span></span><span lang="en">TikTok @malaysia.sim.card</span></a>
-              <a class="btn btn-line" href="https://wa.me/60149646018" target="_blank" rel="noopener noreferrer"><span lang="zh">WhatsApp 咨询</span><span lang="en">Ask on WhatsApp</span></a>
+              <a class="btn btn-red cmlink-shop" href="https://vt.tiktok.com/ZSsXry2QW/" target="_blank" rel="noopener noreferrer"><span lang="zh">前往 <span class="nw">TikTok Shop</span> <span class="nw">店铺</span></span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+              <a class="btn btn-line cmlink-profile" href="https://www.tiktok.com/@malaysia.sim.card" target="_blank" rel="noopener noreferrer"><span lang="zh">TikTok 账号 <span class="nw">@malaysia.sim.card</span></span></a>
+              <a class="btn btn-line" href="https://wa.me/60149646018" target="_blank" rel="noopener noreferrer"><span lang="zh">WhatsApp 咨询</span></a>
             </div>
           </div>
           <div class="cmlink-aside">
             <div class="cmlink-logo">
-              <img src="assets/cmlink-partner.svg" width="1024" height="180" alt="China Mobile | CMLink">
-              <p><span lang="zh"><span class="nw">中国移动 CMLink</span> <span class="nw">马来西亚</span><span class="nw">电话卡</span><span class="nw">授权代理</span></span><span lang="en">Authorized agent for China Mobile CMLink, Malaysia</span></p>
+              <img src="/assets/cmlink-partner.svg" width="1024" height="180" alt="China Mobile | CMLink">
+              <p><span lang="zh"><span class="nw">中国移动 CMLink</span> <span class="nw">马来西亚</span><span class="nw">电话卡</span><span class="nw">授权代理</span></span></p>
             </div>
             <figure class="cmlink-qr">
-              <img src="assets/cmlink-shop-qr.svg?v=20261203d" width="210" height="210" alt="TikTok Shop QR">
-              <figcaption><span lang="zh">用手机 TikTok <span class="nw">扫码进店</span></span><span lang="en">Scan with TikTok on your phone to open the shop.</span></figcaption>
+              <img src="/assets/cmlink-shop-qr.svg?v=20261205c" width="210" height="210" alt="TikTok Shop QR">
+              <figcaption><span lang="zh">用手机 TikTok <span class="nw">扫码进店</span></span></figcaption>
             </figure>
           </div>
         </article>
@@ -263,65 +262,65 @@
     <section class="section section-dark section-cases" id="cases" aria-labelledby="cases-title">
       <div class="wrap">
         <div class="cases-head">
-          <p class="eyebrow"><span lang="zh">服务案例</span><span lang="en">Case studies</span></p>
-          <h2 id="cases-title"><span lang="zh">单场直播 GMV 达 <span class="nw">RM 52,743</span></span><span lang="en">RM 52,743 GMV in a single live session</span></h2>
+          <p class="eyebrow"><span lang="zh">服务案例</span></p>
+          <h2 id="cases-title"><span lang="zh">单场直播 GMV 达 <span class="nw">RM 52,743</span></span></h2>
         </div>
         <div class="case-tiles">
           <figure class="case-tile">
             <picture>
-              <source srcset="assets/kpi-52743.webp?v=20261205b" type="image/webp">
-              <img src="assets/kpi-52743.jpg?v=20261205b" width="900" height="362" loading="lazy" decoding="async" alt="TikTok Shop 直播大屏后台截图：单场 GMV RM 52,743 / TikTok Shop LIVE dashboard screenshot: single-session GMV RM 52,743">
+              <source srcset="/assets/kpi-52743.webp?v=20261205c" type="image/webp">
+              <img src="/assets/kpi-52743.jpg?v=20261205c" width="900" height="362" loading="lazy" decoding="async" alt="TikTok Shop 直播大屏后台截图：单场 GMV RM 52,743">
             </picture>
             <figcaption>
-              <span class="case-row"><b>RM 52,743</b><span><span lang="zh">2026 年 7 月 26–27 日</span><span lang="en">26–27 Jul 2026</span></span></span>
-            <small>20:12:22 – 09:39:09 UTC+08:00 · <span lang="zh">时长 13h26m47s</span><span lang="en">Duration 13h26m47s</span></small>
+              <span class="case-row"><b>RM 52,743</b><span><span lang="zh">2026 年 7 月 26–27 日</span></span></span>
+            <small>20:12:22 – 09:39:09 UTC+08:00 · <span lang="zh">时长 13h26m47s</span></small>
             </figcaption>
           </figure>
           <figure class="case-tile">
             <picture>
-              <source srcset="assets/kpi-23442.webp?v=20261205b" type="image/webp">
-              <img src="assets/kpi-23442.jpg?v=20261205b" width="900" height="362" loading="lazy" decoding="async" alt="TikTok Shop 直播大屏后台截图：单场 GMV RM 23,442 / TikTok Shop LIVE dashboard screenshot: single-session GMV RM 23,442">
+              <source srcset="/assets/kpi-23442.webp?v=20261205c" type="image/webp">
+              <img src="/assets/kpi-23442.jpg?v=20261205c" width="900" height="362" loading="lazy" decoding="async" alt="TikTok Shop 直播大屏后台截图：单场 GMV RM 23,442">
             </picture>
             <figcaption>
-              <span class="case-row"><b>RM 23,442</b><span><span lang="zh">2025 年 9 月 24–25 日</span><span lang="en">24–25 Sep 2025</span></span></span>
-            <small>19:56:02 – 09:23:03 UTC+08:00 · <span lang="zh">时长 13h27m1s</span><span lang="en">Duration 13h27m1s</span></small>
+              <span class="case-row"><b>RM 23,442</b><span><span lang="zh">2025 年 9 月 24–25 日</span></span></span>
+            <small>19:56:02 – 09:23:03 UTC+08:00 · <span lang="zh">时长 13h27m1s</span></small>
             </figcaption>
           </figure>
           <figure class="case-tile">
             <picture>
-              <source srcset="assets/kpi-20298.webp?v=20261205b" type="image/webp">
-              <img src="assets/kpi-20298.jpg?v=20261205b" width="900" height="362" loading="lazy" decoding="async" alt="TikTok Shop 直播大屏后台截图：单场 GMV RM 20,298 / TikTok Shop LIVE dashboard screenshot: single-session GMV RM 20,298">
+              <source srcset="/assets/kpi-20298.webp?v=20261205c" type="image/webp">
+              <img src="/assets/kpi-20298.jpg?v=20261205c" width="900" height="362" loading="lazy" decoding="async" alt="TikTok Shop 直播大屏后台截图：单场 GMV RM 20,298">
             </picture>
             <figcaption>
-              <span class="case-row"><b>RM 20,298</b><span><span lang="zh">单场直播</span><span lang="en">Single session</span></span></span>
+              <span class="case-row"><b>RM 20,298</b><span><span lang="zh">单场直播</span></span></span>
             </figcaption>
           </figure>
           <figure class="case-tile">
             <picture>
-              <source srcset="assets/kpi-17844.webp?v=20261205b" type="image/webp">
-              <img src="assets/kpi-17844.jpg?v=20261205b" width="900" height="362" loading="lazy" decoding="async" alt="TikTok Shop 直播大屏后台截图：单场 GMV RM 17,844 / TikTok Shop LIVE dashboard screenshot: single-session GMV RM 17,844">
+              <source srcset="/assets/kpi-17844.webp?v=20261205c" type="image/webp">
+              <img src="/assets/kpi-17844.jpg?v=20261205c" width="900" height="362" loading="lazy" decoding="async" alt="TikTok Shop 直播大屏后台截图：单场 GMV RM 17,844">
             </picture>
             <figcaption>
-              <span class="case-row"><b>RM 17,844</b><span><span lang="zh">2025 年 6 月 2–3 日 · 华为产品</span><span lang="en">2–3 Jun 2025 · Huawei products</span></span></span>
-            <small>19:51:33 – 05:21:58 UTC+08:00 · <span lang="zh">时长 9h30m25s</span><span lang="en">Duration 9h30m25s</span></small>
+              <span class="case-row"><b>RM 17,844</b><span><span lang="zh">2025 年 6 月 2–3 日 · 华为产品</span></span></span>
+            <small>19:51:33 – 05:21:58 UTC+08:00 · <span lang="zh">时长 9h30m25s</span></small>
             </figcaption>
           </figure>
         </div>
-        <p class="case-note"><span lang="zh">TikTok Shop 直播大屏后台截图，店铺名称已隐去。各场次独立展示，非累计业绩；金额单位：马来西亚林吉特。</span><span lang="en">Screenshots from the TikTok Shop LIVE dashboard; shop names withheld. Each session shown separately, not cumulative; amounts in MYR.</span></p>
+        <p class="case-note"><span lang="zh">TikTok Shop 直播大屏后台截图，店铺名称已隐去。各场次独立展示，非累计业绩；金额单位：马来西亚林吉特。</span></p>
       </div>
     </section>
 
     <section class="section" id="why">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow"><span lang="zh">合作方式</span><span lang="en">Why us</span></p>
-          <h2><span lang="zh">本地注册，中文对接，策划与执行在同一个团队</span><span lang="en">Local, Chinese-speaking, and hands-on</span></h2>
+          <p class="eyebrow"><span lang="zh">合作方式</span></p>
+          <h2><span lang="zh">本地注册，中文对接，策划与执行在同一个团队</span></h2>
         </div>
         <div class="why-grid">
-          <article class="why-item"><p class="num">01</p><h3><span lang="zh">本地注册与办公</span><span lang="en">Registered and based locally</span></h3><p><span lang="zh">公司在<span class="nw">马来西亚</span>注册，办公室位于<span class="nw">吉隆坡</span>，熟悉本地平台环境与<span class="nw">履约条件。</span></span><span lang="en">Incorporated in Malaysia with an office in Kuala Lumpur, and familiar with local platform rules and fulfilment.</span></p></article>
-          <article class="why-item"><p class="num">02</p><h3><span lang="zh">中文对接</span><span lang="en">Chinese-speaking team</span></h3><p><span lang="zh">团队可用中文沟通，减少跨境合作中的<span class="nw">理解偏差。</span></span><span lang="en">Our team works in Chinese, which keeps cross-border projects clear.</span></p></article>
-          <article class="why-item"><p class="num">03</p><h3><span lang="zh">自有<span class="nw">直播间</span>与<span class="nw">主播团队</span></span><span lang="en">Our own live rooms and hosts</span></h3><p><span lang="zh">策划与执行由同一个团队完成，不必<span class="nw">分开找人。</span></span><span lang="en">Planning and execution stay with one team, so you do not need separate vendors.</span></p></article>
-          <article class="why-item"><p class="num">04</p><h3><span lang="zh">线上<span class="nw">店铺</span>可直接下单</span><span lang="en">Order online</span></h3><p><span lang="zh">CMLink <span class="nw">电话卡</span>可在我们的 <span class="nw">TikTok Shop</span> <span class="nw">店铺</span><span class="nw">直接购买。</span></span><span lang="en">CMLink SIM cards can be ordered directly from our TikTok Shop store.</span></p></article>
+          <article class="why-item"><p class="num">01</p><h3><span lang="zh">本地注册与办公</span></h3><p><span lang="zh">公司在<span class="nw">马来西亚</span>注册，办公室位于<span class="nw">吉隆坡</span>，熟悉本地平台环境与<span class="nw">履约条件。</span></span></p></article>
+          <article class="why-item"><p class="num">02</p><h3><span lang="zh">中文对接</span></h3><p><span lang="zh">团队可用中文沟通，减少跨境合作中的<span class="nw">理解偏差。</span></span></p></article>
+          <article class="why-item"><p class="num">03</p><h3><span lang="zh">自有<span class="nw">直播间</span>与<span class="nw">主播团队</span></span></h3><p><span lang="zh">策划与执行由同一个团队完成，不必<span class="nw">分开找人。</span></span></p></article>
+          <article class="why-item"><p class="num">04</p><h3><span lang="zh">线上<span class="nw">店铺</span>可直接下单</span></h3><p><span lang="zh">CMLink <span class="nw">电话卡</span>可在我们的 <span class="nw">TikTok Shop</span> <span class="nw">店铺</span><span class="nw">直接购买。</span></span></p></article>
         </div>
       </div>
     </section>
@@ -329,26 +328,26 @@
     <section class="section section-paper" id="contact">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow"><span lang="zh">联系</span><span lang="en">Contact</span></p>
-          <h2><span lang="zh">与我们聊聊合作或采购</span><span lang="en">Talk to us about a partnership or an order</span></h2>
-          <p><span lang="zh">电话与 WhatsApp 为同一号码，也欢<span class="nw">迎发邮件。</span></span><span lang="en">Phone and WhatsApp use the same number. Email works too.</span></p>
+          <p class="eyebrow"><span lang="zh">联系</span></p>
+          <h2><span lang="zh">与我们聊聊合作或采购</span></h2>
+          <p><span lang="zh">电话与 WhatsApp 为同一号码，也欢<span class="nw">迎发邮件。</span></span></p>
         </div>
         <div class="contact-grid">
           <div>
             <div class="contact-cards">
-              <a class="contact-card" href="https://www.google.com/maps/search/?api=1&query=No.426+Jalan+Pudu+55100+Kuala+Lumpur" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span><span><strong><span lang="zh">地址</span><span lang="en">Address</span></strong><span>No.426-A, Jalan Pudu, 55100 Kuala Lumpur, Malaysia</span></span></a>
-              <a class="contact-card" href="tel:+60149646018"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3.8h3.2l1 4.2-2 1.4a12 12 0 0 0 6 6l1.4-2 4.2 1v3.2c0 .9-.8 1.7-1.7 1.7C9.8 19.3 4.7 14.2 4.7 5.5c0-.9.8-1.7 1.8-1.7z"/></svg></span><span><strong><span lang="zh">电话</span><span lang="en">Phone</span></strong><span>+60 14-964 6018</span></span></a>
-              <a class="contact-card" href="mailto:hello@hipigomall.com"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7.5 7.5 6 7.5-6"/></svg></span><span><strong><span lang="zh">邮箱</span><span lang="en">Email</span></strong><span>hello@hipigomall.com</span></span></a>
+              <a class="contact-card" href="https://www.google.com/maps/search/?api=1&query=No.426+Jalan+Pudu+55100+Kuala+Lumpur" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span><span><strong><span lang="zh">地址</span></strong><span>No.426-A, Jalan Pudu, 55100 Kuala Lumpur, Malaysia</span></span></a>
+              <a class="contact-card" href="tel:+60149646018"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3.8h3.2l1 4.2-2 1.4a12 12 0 0 0 6 6l1.4-2 4.2 1v3.2c0 .9-.8 1.7-1.7 1.7C9.8 19.3 4.7 14.2 4.7 5.5c0-.9.8-1.7 1.8-1.7z"/></svg></span><span><strong><span lang="zh">电话</span></strong><span>+60 14-964 6018</span></span></a>
+              <a class="contact-card" href="mailto:hello@hipigomall.com"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4.5 7.5 7.5 6 7.5-6"/></svg></span><span><strong><span lang="zh">邮箱</span></strong><span>hello@hipigomall.com</span></span></a>
               <a class="contact-card" href="https://wa.me/60149646018" target="_blank" rel="noopener noreferrer"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A7.5 7.5 0 1 1 9 19l-4.5.5z"/></svg></span><span><strong>WhatsApp</strong><span>+60 14-964 6018</span></span></a>
             </div>
             <div class="contact-actions">
-              <a class="btn btn-wa" href="https://wa.me/60149646018" target="_blank" rel="noopener noreferrer"><span lang="zh">WhatsApp 联系</span><span lang="en">Chat on WhatsApp</span></a>
-              <a class="btn btn-dark" href="mailto:hello@hipigomall.com"><span lang="zh">发送邮件</span><span lang="en">Send an email</span></a>
+              <a class="btn btn-wa" href="https://wa.me/60149646018" target="_blank" rel="noopener noreferrer"><span lang="zh">WhatsApp 联系</span></a>
+              <a class="btn btn-dark" href="mailto:hello@hipigomall.com"><span lang="zh">发送邮件</span></a>
             </div>
           </div>
           <div class="map-frame">
             <iframe title="HIPI GOMALL — Jalan Pudu, Kuala Lumpur" src="https://maps.google.com/maps?q=No.426%2C%20Jalan%20Pudu%2C%2055100%20Kuala%20Lumpur%2C%20Malaysia&z=17&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <p class="map-fallback"><a href="https://www.google.com/maps/search/?api=1&query=No.426+Jalan+Pudu+55100+Kuala+Lumpur" target="_blank" rel="noopener noreferrer"><span lang="zh">在 Google 地图中打开</span><span lang="en">Open in Google Maps</span></a></p>
+            <p class="map-fallback"><a href="https://www.google.com/maps/search/?api=1&query=No.426+Jalan+Pudu+55100+Kuala+Lumpur" target="_blank" rel="noopener noreferrer"><span lang="zh">在 Google 地图中打开</span></a></p>
           </div>
         </div>
       </div>
@@ -359,20 +358,20 @@
     <div class="wrap">
       <div class="footer-top">
         <div class="footer-brand">
-          <a class="lockup lockup-lg" href="/" aria-label="HIPI GOMALL"><img class="lockup-mark" src="assets/hg-mark.svg" width="46" height="34" alt=""><span class="lockup-word">HIPI GOMALL</span></a>
-          <p class="footer-tagline"><span lang="zh">扎根<span class="nw">马来西亚</span>的 TikTok <span class="nw">直播电商</span>与<span class="nw"><span class="nw">通信服务</span>伙伴。</span></span><span lang="en">A Malaysia-based partner for TikTok live commerce and connectivity.</span></p>
+          <a class="lockup lockup-lg" href="/" aria-label="HIPI GOMALL"><img class="lockup-mark" src="/assets/hg-mark.svg" width="46" height="34" alt=""><span class="lockup-word">HIPI GOMALL</span></a>
+          <p class="footer-tagline"><span lang="zh">扎根<span class="nw">马来西亚</span>的 TikTok <span class="nw">直播电商</span>与<span class="nw"><span class="nw">通信服务</span>伙伴。</span></span></p>
         </div>
         <div class="footer-cols">
           <div>
-            <h3><span lang="zh">页面</span><span lang="en">Explore</span></h3>
-            <a href="#about"><span lang="zh">公司</span><span lang="en">Company</span></a>
-            <a href="#business"><span lang="zh">业务</span><span lang="en">Services</span></a>
-            <a href="#cases"><span lang="zh">案例</span><span lang="en">Cases</span></a>
-            <a href="#why"><span lang="zh">合作方式</span><span lang="en">Why us</span></a>
-            <a href="#contact"><span lang="zh">联系</span><span lang="en">Contact</span></a>
+            <h3><span lang="zh">页面</span></h3>
+            <a href="#about"><span lang="zh">公司</span></a>
+            <a href="#business"><span lang="zh">业务</span></a>
+            <a href="#cases"><span lang="zh">案例</span></a>
+            <a href="#why"><span lang="zh">合作方式</span></a>
+            <a href="#contact"><span lang="zh">联系</span></a>
           </div>
           <div>
-            <h3><span lang="zh">联系</span><span lang="en">Contact</span></h3>
+            <h3><span lang="zh">联系</span></h3>
             <a href="mailto:hello@hipigomall.com">hello@hipigomall.com</a>
             <a href="tel:+60149646018">+60 14-964 6018</a>
             <a href="https://wa.me/60149646018" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -380,15 +379,16 @@
         </div>
       </div>
       <div class="footer-legal">
-        <p class="footer-entity"><strong>HIPI GOMALL SDN. BHD.</strong> <span class="reg"><span lang="zh">公司注册号</span><span lang="en">Company No.</span> <span class="nw">202301025435 (1519358-V)</span></span></p>
+        <p class="footer-entity"><strong>HIPI GOMALL SDN. BHD.</strong> <span class="reg"><span lang="zh">公司注册号</span> <span class="nw">202301025435 (1519358-V)</span></span></p>
         <p class="footer-addr">No.426-A, Jalan Pudu, 55100 Kuala Lumpur, Malaysia</p>
-        <p class="footer-links"><a href="/privacy.html"><span lang="zh"><span class="nw">隐私政策</span></span><span lang="en">Privacy Policy</span></a><a href="/terms.html"><span lang="zh"><span class="nw">服务条款</span></span><span lang="en">Terms of Use</span></a><span>© 2026 HIPI GOMALL SDN. BHD.</span></p>
+        <p class="footer-links"><a href="/privacy.html"><span lang="zh"><span class="nw">隐私政策</span></span></a><a href="/terms.html"><span lang="zh"><span class="nw">服务条款</span></span></a><span>© 2026 HIPI GOMALL SDN. BHD.</span></p>
       </div>
     </div>
   </footer>
   <a class="wa-fab" href="https://wa.me/60149646018" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +60 14-964 6018">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2c-5.46 0-9.91 4.44-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.44 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm.01 1.8a8.1 8.1 0 0 1 8.09 8.11c0 4.47-3.63 8.1-8.1 8.1-1.4 0-2.78-.36-4-1.04l-.28-.16-3.11.82.83-3.04-.18-.3a8.07 8.07 0 0 1-1.24-4.38 8.1 8.1 0 0 1 8-8.11zm-2.67 4.36c-.15 0-.39.05-.59.28-.2.23-.77.75-.77 1.83s.79 2.12.9 2.27c.11.14 1.54 2.47 3.8 3.36 1.88.75 2.26.6 2.67.56.41-.04 1.32-.54 1.5-1.06.19-.52.19-.97.13-1.06-.06-.09-.23-.14-.48-.25s-1.32-.65-1.53-.73c-.2-.07-.35-.11-.5.11-.15.23-.57.73-.7.88-.13.15-.26.17-.48.06-.23-.11-.95-.35-1.81-1.12-.67-.6-1.12-1.33-1.25-1.56-.13-.23-.01-.35.1-.46.1-.1.23-.26.34-.39.11-.13.15-.23.23-.39.07-.15.04-.29-.02-.4-.06-.11-.5-1.22-.7-1.67-.18-.43-.36-.37-.5-.38z"/></svg>
   </a>
-  <script src="js/main.js?v=20261205b"></script>
+  <script src="/js/main.js?v=20261205c"></script>
+
 </body>
 </html>
