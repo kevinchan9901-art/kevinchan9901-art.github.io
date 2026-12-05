@@ -42,12 +42,17 @@
       desc: document.body.dataset.descEn || "HIPI GOMALL SDN. BHD. (Company No. 202301025435) is an official TikTok Shop partner (MCN, TSP, TAP) in Kuala Lumpur and an authorized agent for China Mobile CMLink SIM cards in Malaysia.",
     },
   };
-  const current = () => (document.documentElement.lang || "").toLowerCase().startsWith("en") ? "en" : "zh";
+  const current = () => {
+    const ui = (document.documentElement.getAttribute("data-ui-lang") || "").toLowerCase();
+    if (ui === "en" || ui === "zh") return ui;
+    return (document.documentElement.lang || "").toLowerCase().startsWith("en") ? "en" : "zh";
+  };
   const setAttr = (sel, attr, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute(attr, val); };
 
   function applyLang(lang, persist) {
     const l = lang === "en" ? "en" : "zh";
     document.documentElement.lang = l === "en" ? "en" : "zh-CN";
+    document.documentElement.setAttribute("data-ui-lang", l);
     document.title = meta[l].title;
     setAttr('meta[name="description"]', "content", meta[l].desc);
     setAttr('meta[property="og:title"]', "content", meta[l].title);
